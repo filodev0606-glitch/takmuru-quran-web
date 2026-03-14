@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - Takmuru Quran</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0D1B2A 0%, #1B2838 50%, #0D2040 100%);
+            color: #E0E0E0;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #81C784;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            background: rgba(76, 175, 80, 0.15);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, #1B5E20, #2E7D32);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(27, 94, 32, 0.3);
+        }
+
+        .header .logo {
+            width: 72px;
+            height: 72px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+        }
+
+        .header h1 {
+            color: #FFFFFF;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .header .date {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* Section Card */
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(76, 175, 80, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .section h2 {
+            color: #81C784;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section p, .section li {
+            color: rgba(224, 224, 224, 0.85);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section ul li {
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .section ul li::before {
+            content: '•';
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            left: 8px;
+        }
+
+        .section a {
+            color: #81C784;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(129, 199, 132, 0.4);
+        }
+
+        .section a:hover {
+            color: #A5D6A7;
+            border-bottom-color: #A5D6A7;
+        }
+
+        strong {
+            color: #C8E6C9;
+            font-weight: 600;
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.2), rgba(46, 125, 50, 0.15));
+            border: 1px solid rgba(76, 175, 80, 0.25);
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .contact-card h2 {
+            color: #81C784;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.15);
+            color: #A5D6A7;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            transition: all 0.2s;
+        }
+
+        .contact-card a:hover {
+            background: rgba(76, 175, 80, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 20px 16px;
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 16px 14px 40px; }
+            .header { padding: 28px 16px; }
+            .header h1 { font-size: 22px; }
+            .section { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Back Link -->
+        <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📖</div>
+            <h1>Kebijakan Privasi</h1>
+            <div class="subtitle">Takmuru Quran</div>
+            <div class="date">Terakhir diperbarui: 14 Maret 2026</div>
+        </div>
+
+        <!-- 1. Pendahuluan -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">ℹ️</div>
+                <h2>Pendahuluan</h2>
+            </div>
+            <p>
+                Takmuru Quran ("kami", "aplikasi") berkomitmen untuk melindungi privasi pengguna.
+                Kebijakan privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan,
+                dan melindungi informasi Anda saat menggunakan aplikasi Takmuru Quran.
+            </p>
+            <p style="margin-top: 12px;">
+                Dengan menggunakan aplikasi ini, Anda menyetujui praktik yang dijelaskan dalam kebijakan privasi ini.
+            </p>
+        </div>
+
+        <!-- 2. Data yang Dikumpulkan -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <h2>Data yang Dikumpulkan</h2>
+            </div>
+            <p>Aplikasi ini mengumpulkan data berikut untuk memberikan layanan terbaik:</p>
+            <ul>
+                <li><strong>Data Lokasi (GPS)</strong> — Digunakan <em>hanya</em> untuk menentukan jadwal sholat berdasarkan lokasi dan arah kiblat. Data lokasi diproses secara lokal dan tidak disimpan di server kami.</li>
+                <li><strong>Data Penggunaan Lokal</strong> — Statistik membaca Al-Quran (surah terakhir dibaca, jumlah ayat dibaca, waktu membaca) disimpan <em>hanya di perangkat Anda</em> untuk menampilkan progress dan pencapaian.</li>
+                <li><strong>Preferensi Aplikasi</strong> — Pengaturan seperti tema, ukuran font, mode tampilan, dan pengingat sholat disimpan secara lokal di perangkat.</li>
+                <li><strong>Firebase Analytics</strong> — Kami menggunakan Firebase Analytics yang mengumpulkan data anonim secara otomatis seperti jenis perangkat, versi sistem operasi, dan interaksi umum dengan aplikasi untuk meningkatkan kualitas layanan.</li>
+            </ul>
+        </div>
+
+        <!-- 3. Data yang TIDAK Dikumpulkan -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🛡️</div>
+                <h2>Data yang TIDAK Kami Kumpulkan</h2>
+            </div>
+            <p>Kami <strong>tidak</strong> mengumpulkan data berikut:</p>
+            <ul>
+                <li>Nama, alamat email, atau informasi identitas pribadi</li>
+                <li>Nomor telepon atau daftar kontak</li>
+                <li>Foto, video, atau file dari perangkat Anda</li>
+                <li>Pesan, riwayat browsing, atau aktivitas di luar aplikasi</li>
+                <li>Informasi keuangan atau pembayaran</li>
+            </ul>
+        </div>
+
+        <!-- 4. Penggunaan Data -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <h2>Penggunaan Data</h2>
+            </div>
+            <p>Data yang kami kumpulkan digunakan untuk:</p>
+            <ul>
+                <li>Menampilkan jadwal sholat yang akurat berdasarkan lokasi Anda</li>
+                <li>Menunjukkan arah kiblat yang tepat</li>
+                <li>Menyimpan progress membaca Al-Quran</li>
+                <li>Mengirim pengingat/notifikasi waktu sholat (jika diizinkan)</li>
+                <li>Meningkatkan performa dan pengalaman pengguna melalui analitik anonim</li>
+            </ul>
+        </div>
+
+        <!-- 5. Layanan Pihak Ketiga -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🔗</div>
+                <h2>Layanan Pihak Ketiga</h2>
+            </div>
+            <p>Aplikasi ini menggunakan layanan pihak ketiga berikut:</p>
+            <ul>
+                <li><strong>Google AdMob</strong> — Menampilkan iklan banner dan iklan rewarded video. AdMob dapat mengumpulkan data perangkat anonim untuk personalisasi iklan.
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a></li>
+                <li><strong>Firebase Analytics (Google)</strong> — Untuk analitik penggunaan anonim.
+                    <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Kebijakan Privasi Firebase</a></li>
+                <li><strong>API MyQuran</strong> — Untuk mengambil data jadwal sholat berdasarkan nama kota (bukan koordinat GPS langsung).</li>
+                <li><strong>API Al-Quran Cloud</strong> — Untuk mengambil teks Al-Quran, terjemahan, dan audio murottal.</li>
+            </ul>
+            <p style="margin-top: 12px;">
+                Layanan pihak ketiga ini memiliki kebijakan privasi masing-masing.
+                Kami menyarankan Anda untuk membaca kebijakan mereka.
+            </p>
+        </div>
+
+        <!-- 6. Penyimpanan & Keamanan Data -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🔒</div>
+                <h2>Penyimpanan & Keamanan Data</h2>
+            </div>
+            <ul>
+                <li>Semua data pengguna disimpan <strong>secara lokal di perangkat</strong> menggunakan penyimpanan terenkripsi bawaan Android.</li>
+                <li>Koneksi jaringan hanya digunakan untuk mengambil data Al-Quran, jadwal sholat, dan audio murottal.</li>
+                <li><strong>Tidak ada data pribadi yang dikirim ke server kami.</strong></li>
+                <li>Data lokasi diproses secara real-time dan tidak disimpan secara permanen.</li>
+            </ul>
+        </div>
+
+        <!-- 7. Izin Aplikasi -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📱</div>
+                <h2>Izin Aplikasi</h2>
+            </div>
+            <p>Aplikasi meminta izin berikut dan tujuannya:</p>
+            <ul>
+                <li><strong>Lokasi (GPS)</strong> — Menentukan jadwal sholat dan arah kiblat</li>
+                <li><strong>Internet</strong> — Mengambil data Al-Quran, jadwal sholat, dan audio</li>
+                <li><strong>Notifikasi</strong> — Mengirim pengingat waktu sholat</li>
+                <li><strong>Alarm Tepat</strong> — Menjadwalkan pengingat sholat pada waktu yang tepat</li>
+                <li><strong>Wake Lock</strong> — Menjaga pemutaran audio murottal tetap berjalan</li>
+                <li><strong>Boot Completed</strong> — Menjadwalkan ulang pengingat sholat setelah restart perangkat</li>
+            </ul>
+            <p style="margin-top: 12px;">
+                Semua izin bersifat opsional dan dapat dikelola melalui Pengaturan perangkat Anda.
+            </p>
+        </div>
+
+        <!-- 8. Perlindungan Anak (COPPA Compliance) -->
+        <div class="section" style="border-color: rgba(255, 193, 7, 0.3);">
+            <div class="section-header">
+                <div class="section-icon" style="background: rgba(255, 193, 7, 0.15);">👶</div>
+                <h2>Perlindungan Anak (Kepatuhan COPPA)</h2>
+            </div>
+            <p>
+                Takmuru Quran adalah aplikasi Al-Quran yang ditujukan untuk pengguna <strong>usia 13 tahun ke atas</strong>.
+                Seluruh konten bersifat Islami dan edukatif
+                (Al-Quran, jadwal sholat, murottal, dan arah kiblat).
+            </p>
+            <p style="margin-top: 12px;"><strong>Komitmen kami terhadap privasi:</strong></p>
+            <ul>
+                <li>Kami <strong>tidak mengumpulkan informasi pribadi</strong> (Personal Identifiable Information) dari pengguna mana pun.</li>
+                <li>Aplikasi <strong>tidak memerlukan pembuatan akun, login, atau registrasi</strong> dalam bentuk apa pun.</li>
+                <li>Aplikasi menampilkan <strong>iklan banner dan rewarded video</strong> melalui Google AdMob. Iklan tidak ditargetkan secara personal untuk anak-anak.</li>
+                <li>Aplikasi <strong>tidak memiliki fitur pembelian dalam aplikasi</strong> (in-app purchases).</li>
+                <li>Aplikasi <strong>tidak memiliki fitur chat, media sosial, atau komunikasi</strong> antar pengguna.</li>
+                <li>AdMob dan Firebase Analytics hanya mengumpulkan <strong>data anonim perangkat</strong> untuk peningkatan layanan.</li>
+                <li>Data penggunaan (statistik membaca, pengaturan) disimpan <strong>hanya secara lokal di perangkat</strong> dan tidak pernah dikirim ke server mana pun.</li>
+            </ul>
+            <p style="margin-top: 12px;">
+                <strong>Untuk orang tua/wali:</strong> Jika Anda yakin bahwa anak Anda di bawah 13 tahun telah
+                memberikan informasi pribadi kepada kami melalui cara apa pun, silakan hubungi kami segera di
+                <a href="mailto:filodev0606@gmail.com">filodev0606@gmail.com</a>
+                dan kami akan segera menghapus informasi tersebut.
+            </p>
+            <p style="margin-top: 12px;">
+                Kebijakan ini mematuhi General Data Protection Regulation (GDPR)
+                dan Kebijakan Google Play.
+            </p>
+        </div>
+
+        <!-- 9. Hak Pengguna -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">⚖️</div>
+                <h2>Hak Pengguna</h2>
+            </div>
+            <p>Anda memiliki hak untuk:</p>
+            <ul>
+                <li>Mengetahui data apa saja yang dikumpulkan oleh aplikasi</li>
+                <li>Menghapus semua data lokal dengan menghapus cache/data aplikasi melalui Pengaturan perangkat</li>
+                <li>Menonaktifkan izin lokasi kapan saja melalui Pengaturan perangkat</li>
+                <li>Menonaktifkan notifikasi melalui Pengaturan perangkat</li>
+                <li>Menghapus instalasi aplikasi untuk menghapus semua data terkait</li>
+                <li>Mengajukan pertanyaan atau keluhan melalui email</li>
+            </ul>
+        </div>
+
+        <!-- 10. Perubahan Kebijakan -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🔄</div>
+                <h2>Perubahan Kebijakan</h2>
+            </div>
+            <p>
+                Kami dapat memperbarui kebijakan privasi ini dari waktu ke waktu.
+                Perubahan signifikan akan diberitahukan melalui pembaruan aplikasi.
+                Tanggal "Terakhir diperbarui" di bagian atas akan menunjukkan kapan revisi terakhir dilakukan.
+                Dengan melanjutkan penggunaan aplikasi setelah perubahan, Anda menyetujui kebijakan yang diperbarui.
+            </p>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-card">
+            <h2>📬 Hubungi Kami</h2>
+            <p style="color: rgba(224,224,224,0.7); margin-bottom: 16px; font-size: 14px;">
+                Jika Anda memiliki pertanyaan tentang kebijakan privasi ini, silakan hubungi kami:
+            </p>
+            <a href="mailto:filodev0606@gmail.com">
+                ✉️ filodev0606@gmail.com
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 Takmuru Quran. Hak Cipta Dilindungi.</p>
+            <p style="margin-top: 4px;">Dibuat dengan ❤️ untuk umat Islam.</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">← Kembali ke Beranda</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
